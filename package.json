@@ -30,7 +30,17 @@
     "forge": "./forge.config.cjs"
   },
   "overrides": {
-    "tar": "7.5.22"
+    "tar": "^8.0.2",
+    "electron-winstaller": {
+      "@electron/asar": "^4.3.1"
+    },
+    "@electron/asar": {
+      "glob": "^15.0.0",
+      "minimatch": "^11.0.8"
+    },
+    "temp": {
+      "rimraf": "^6.1.4"
+    }
   },
   "dependencies": {
     "electron-squirrel-startup": "1.0.1",

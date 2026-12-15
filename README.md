@@ -267,7 +267,7 @@ The complexity slider's maximum is calculated from all location locks in the sel
 
 Requires Node.js 22.13 or newer.
 
-Electron Forge 8 uses the [Electron ZIP extractor](https://github.com/electron/extract-zip) directly for path and symlink containment when unpacking Electron archives. The lockfile pins patched dependencies and retains a `tar` 7.5.22 override for native build tooling. Windows build and release CI run `npm audit` and stop if it reports vulnerabilities.
+Electron Forge 8 uses the [Electron ZIP extractor](https://github.com/electron/extract-zip) directly for path and symlink containment when unpacking Electron archives. The lockfile selects patched versions of Electron and its build tools. The npm overrides keep native rebuilds on `tar` 8, align the Squirrel installer with the packager’s ASAR reader, and update file matching and temporary directory cleanup. When changing these overrides, run `npm ci` and `npm test` and verify both Windows outputs. Windows build and release CI run `npm audit` and stop if it reports vulnerabilities.
 
 ```bash
 npm install
