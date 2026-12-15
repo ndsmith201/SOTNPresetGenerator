@@ -4,7 +4,7 @@ const path = require("node:path");
 const { DatabaseSync } = require("node:sqlite");
 const { test } = require("node:test");
 const { buildPreviewPreset, toPresetOptions } = require("../dist/renderer/preset-utils.js");
-const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/renderer/constants.js");
+const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/domain/constants.js");
 
 const preset = {
   id: "test", name: "Test", optionIds: [], complexity: 1, metaExtension: "Scenic",

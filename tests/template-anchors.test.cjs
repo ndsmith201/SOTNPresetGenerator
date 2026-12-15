@@ -1,10 +1,10 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { buildPreviewPreset, createPresetFromTemplate, toPresetOptions } = require("../dist/renderer/preset-utils.js");
-const { writeLocations } = require("../dist/renderer/template-options.js");
-const { detectStartingRelics } = require("../dist/renderer/starting-relics.js");
-const { itemInitializationRange } = require("../dist/renderer/item-initialization.js");
-const { ensureInjectedCode } = require("../dist/renderer/injected-code.js");
+const { writeLocations } = require("../dist/domain/template-options.js");
+const { detectStartingRelics } = require("../dist/domain/starting-relics.js");
+const { itemInitializationRange } = require("../dist/domain/item-initialization.js");
+const { ensureInjectedCode } = require("../dist/domain/injected-code.js");
 const template = require("../templates/preset-template.json");
 
 const word = (value, extra = {}) => ({ type: "word", value, ...extra });

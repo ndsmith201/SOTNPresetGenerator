@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { buildPreviewPreset } = require("../dist/renderer/preset-utils.js");
-const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/renderer/constants.js");
+const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/domain/constants.js");
 const template = require("../templates/preset-template.json");
 const preset = { id: "escape", name: "Escape", optionIds: [], complexity: 1,
   metaExtension: "Scenic", builtInSettings: DEFAULT_BUILT_IN_SETTINGS, createdAt: "", updatedAt: "" };

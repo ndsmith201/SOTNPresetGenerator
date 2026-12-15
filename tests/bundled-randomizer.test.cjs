@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const { mkdtemp, mkdir, readFile, writeFile, readdir, rm } = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { initializeBundledRandomizer, randomizerInstallPath } = require('../dist/bundled-randomizer.js');
+const { initializeBundledRandomizer, randomizerInstallPath } = require('../dist/main/presets/bundled-randomizer.js');
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'sotn-bundle-'));
@@ -63,6 +63,6 @@ test('an invalid existing directory is reported without replacing its contents',
 test('Forge includes the randomizer outside ASAR and includes its initialization module', () => {
   const { packagerConfig } = require('../forge.config.cjs');
   assert.deepEqual(packagerConfig.extraResource, [path.resolve(__dirname, '../out/bundled/sotnrando')]);
-  assert.equal(packagerConfig.ignore('/dist/bundled-randomizer.js'), false);
+  assert.equal(packagerConfig.ignore('/dist/main/presets/bundled-randomizer.js'), false);
   assert.equal(packagerConfig.ignore('/out/bundled/sotnrando/package.json'), true);
 });

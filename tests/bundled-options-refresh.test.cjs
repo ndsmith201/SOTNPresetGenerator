@@ -4,7 +4,7 @@ const { DatabaseSync } = require('node:sqlite');
 const { readFileSync, mkdtempSync, rmSync } = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const { initializeOptionsCatalog, deleteUserOption } = require('../dist/options-database');
+const { initializeOptionsCatalog, deleteUserOption } = require('../dist/main/options/options-database');
 const schema = readFileSync(path.join(__dirname, '../database/schema.sql'), 'utf8');
 const dump = readFileSync(path.join(__dirname, '../database/options-dump.sql'), 'utf8');
 const initialize = (db, snapshot = dump) => initializeOptionsCatalog(db, schema, async () => snapshot);

@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { buildPreviewPreset, createPresetFromTemplate, persistPresets, loadPresets, toPresetOptions, calculatePresetMaxComplexity } = require("../dist/renderer/preset-utils.js");
-const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/renderer/constants.js");
+const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/domain/constants.js");
 
 const preset = {
   id: "stable-local-id", name: "Renamed preset", optionIds: [], complexity: 1,

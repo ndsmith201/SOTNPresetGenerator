@@ -1,8 +1,8 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { buildPreviewPreset } = require("../dist/renderer/preset-utils.js");
-const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/renderer/constants.js");
-const { RELIC_LOCATION_CHECKS } = require("../dist/renderer/relic-location-checks.js");
+const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/domain/constants.js");
+const { RELIC_LOCATION_CHECKS } = require("../dist/domain/relic-location-checks.js");
 const template = require("../templates/preset-template.json");
 const preset = { id: "extensions", name: "Extensions", optionIds: [], complexity: 1,
   metaExtension: "Guarded", builtInSettings: DEFAULT_BUILT_IN_SETTINGS, createdAt: "", updatedAt: "" };

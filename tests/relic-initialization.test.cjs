@@ -1,8 +1,8 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { buildPreviewPreset, createPresetFromTemplate, toPresetOptions } = require("../dist/renderer/preset-utils.js");
-const { detectStartingRelics } = require("../dist/renderer/starting-relics.js");
-const { writeLocations } = require("../dist/renderer/template-options.js");
+const { detectStartingRelics } = require("../dist/domain/starting-relics.js");
+const { writeLocations } = require("../dist/domain/template-options.js");
 const template = require("../templates/preset-template.json");
 
 const OWNED = 0x34020003;

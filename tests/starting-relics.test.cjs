@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { detectStartingRelics } = require("../dist/renderer/starting-relics.js");
+const { detectStartingRelics } = require("../dist/domain/starting-relics.js");
 const { buildPreviewPreset, calculatePresetMaxComplexity, createPresetFromTemplate, persistPresets, loadPresets } = require("../dist/renderer/preset-utils.js");
 const template = require("../templates/preset-template.json");
 

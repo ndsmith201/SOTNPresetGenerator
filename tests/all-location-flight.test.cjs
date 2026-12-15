@@ -4,7 +4,7 @@ const path = require("node:path");
 const { DatabaseSync } = require("node:sqlite");
 const { test } = require("node:test");
 const { buildPreviewPreset, toPresetOptions } = require("../dist/renderer/preset-utils.js");
-const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/renderer/constants.js");
+const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/domain/constants.js");
 const expectations = require("./fixtures/flight-location-locks.cjs");
 
 const template = JSON.parse(readFileSync(path.join(__dirname, "../templates/preset-template.json"), "utf8"));

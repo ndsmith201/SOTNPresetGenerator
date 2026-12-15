@@ -6,11 +6,11 @@ const { once } = require('node:events');
 const { mkdtemp, mkdir, writeFile, readFile, rm } = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { CommunityClient, DEFAULT_COMMUNITY_CONFIG, validateConfig, requestJson } = require('../dist/community-client');
-const { CommunityAuth } = require('../dist/community-auth');
-const { CommunityService } = require('../dist/community-service');
-const { optionSubmission } = require('../dist/community-options');
-const { BuiltPresetStore } = require('../dist/preset-generation');
+const { CommunityClient, DEFAULT_COMMUNITY_CONFIG, validateConfig, requestJson } = require('../dist/main/community/community-client');
+const { CommunityAuth } = require('../dist/main/community/community-auth');
+const { CommunityService } = require('../dist/main/community/community-service');
+const { optionSubmission } = require('../dist/shared/community-options');
+const { BuiltPresetStore } = require('../dist/main/presets/preset-generation');
 
 const id = '0123456789abcdef0123456789abcdef';
 const data = { comment: 'Library shortcut', description: '', category: 'gameplay', value: '{"libraryShortcut":true}', gameInit: false, statEdit: false, rawJson: true, writes: [] };
@@ -423,7 +423,7 @@ test('sharing an authored memory option sends only API fields and preserves its 
   assert.deepEqual(result.data.data, expected);
   assert.deepEqual(local, original);
   const { packagerConfig } = require('../forge.config.cjs');
-  assert.equal(packagerConfig.ignore('/dist/community-options.js'), false);
+  assert.equal(packagerConfig.ignore('/dist/shared/community-options.js'), false);
 });
 
 test('preset and option author rejection asks for a new name without retrying', async () => {

@@ -4,7 +4,7 @@ const {
   buildPreviewPreset, calculatePresetMaxComplexity, createPresetFromTemplate,
   loadPresets, persistPresets
 } = require("../dist/renderer/preset-utils.js");
-const { RELIC_LOCATION_CHECKS } = require("../dist/renderer/relic-location-checks.js");
+const { RELIC_LOCATION_CHECKS } = require("../dist/domain/relic-location-checks.js");
 const template = require("../templates/preset-template.json");
 
 const customBat = {

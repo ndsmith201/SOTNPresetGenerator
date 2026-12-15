@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { presetSubmission } = require('../dist/community-presets');
-const { writeLocations } = require('../dist/renderer/template-options');
+const { presetSubmission } = require('../dist/domain/preset-submission');
+const { writeLocations } = require('../dist/domain/template-options');
 const disabled = { type: 'word', value: '0x00000000', comment: 'Disabled template option (nop)' };
 
 test('published presets omit all disabled placeholders without shifting retained write addresses', () => {

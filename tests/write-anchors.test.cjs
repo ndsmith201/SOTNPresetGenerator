@@ -1,8 +1,8 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { buildPreviewPreset, createPresetFromTemplate } = require("../dist/renderer/preset-utils.js");
-const { itemInitializationRange, ensureItemInitialization } = require("../dist/renderer/item-initialization.js");
-const { mainBlockStart } = require("../dist/renderer/template-options.js");
+const { itemInitializationRange, ensureItemInitialization } = require("../dist/domain/item-initialization.js");
+const { mainBlockStart } = require("../dist/domain/template-options.js");
 
 const SAVE = 0x37f70000;
 const RECALL = 0x36ff0000;

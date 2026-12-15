@@ -4,9 +4,9 @@ const { DatabaseSync } = require('node:sqlite');
 const { mkdtempSync, readFileSync, rmSync, existsSync } = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { deleteUserOption, initializeOptionsCatalog } = require('../dist/options-database');
+const { deleteUserOption, initializeOptionsCatalog } = require('../dist/main/options/options-database');
 const { exportOptions, validateDump } = require('../scripts/export-options.cjs');
-const { optionWrites } = require('../dist/option-writes');
+const { optionWrites } = require('../dist/domain/option-writes');
 
 const schema = readFileSync(path.join(__dirname, '../database/schema.sql'), 'utf8');
 const dump = readFileSync(path.join(__dirname, '../database/options-dump.sql'), 'utf8');

@@ -1,4 +1,5 @@
-import { unifiedOption } from "../option-writes";
+import { STORAGE_KEY } from "./storage-keys";
+import { unifiedOption } from "../domain/option-writes";
 import {
   BUILT_IN_TOGGLES,
   DEFAULT_BUILT_IN_SETTINGS,
@@ -7,9 +8,8 @@ import {
   META_EXTENSIONS,
   MIN_COMPLEXITY,
   OPTION_GROUPS,
-  STORAGE_KEY,
   WRITE_TYPES
-} from "./constants";
+} from "../domain/constants";
 import type {
   BuiltInSettings,
   DatabaseOption,
@@ -18,13 +18,13 @@ import type {
   Preset,
   PresetOption,
   WriteEntry
-} from "./types";
-import { RELIC_LOCATION_CHECKS } from "./relic-location-checks";
-import { detectStartingRelics } from "./starting-relics";
-import { mainBlockStart, matchTemplateOptions, selectTemplateOptions, templateWithOptionSelections, writeLocations } from "./template-options";
-import { ensureItemInitialization } from "./item-initialization";
-import { ensureInjectedCode, ensureRelicInitialization } from "./injected-code";
-import { hasAnchorValue } from "./write-anchors";
+} from "../domain/types";
+import { RELIC_LOCATION_CHECKS } from "../domain/relic-location-checks";
+import { detectStartingRelics } from "../domain/starting-relics";
+import { mainBlockStart, matchTemplateOptions, selectTemplateOptions, templateWithOptionSelections, writeLocations } from "../domain/template-options";
+import { ensureItemInitialization } from "../domain/item-initialization";
+import { ensureInjectedCode, ensureRelicInitialization } from "../domain/injected-code";
+import { hasAnchorValue } from "../domain/write-anchors";
 
 const EARLY_TRANSFORM_OPTION_LABELS = new Set([
   "Enable Soul of Bat",

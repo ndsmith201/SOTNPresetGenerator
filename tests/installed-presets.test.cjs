@@ -3,10 +3,10 @@ const { test } = require("node:test");
 const { mkdtemp, mkdir, readFile, writeFile, rm } = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
-const { listInstalledPresets, writeNewPreset } = require("../dist/installed-presets.js");
+const { listInstalledPresets, writeNewPreset } = require("../dist/main/presets/installed-presets.js");
 const { buildPreviewPreset, calculateMaxComplexity, calculatePresetMaxComplexity, createPresetFromTemplate, loadPresets, persistPresets } = require("../dist/renderer/preset-utils.js");
-const { DEFAULT_BUILT_IN_SETTINGS, META_EXTENSIONS } = require("../dist/renderer/constants.js");
-const { RELIC_LOCATION_CHECKS } = require("../dist/renderer/relic-location-checks.js");
+const { DEFAULT_BUILT_IN_SETTINGS, META_EXTENSIONS } = require("../dist/domain/constants.js");
+const { RELIC_LOCATION_CHECKS } = require("../dist/domain/relic-location-checks.js");
 const bundledTemplate = require("../templates/preset-template.json");
 
 test("installed discovery reads all JSON files, reports bad files, and never changes source bytes", async (t) => {

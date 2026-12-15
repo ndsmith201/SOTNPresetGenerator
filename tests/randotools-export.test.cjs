@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const { mkdtemp, mkdir, writeFile, readFile, rm, stat } = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { exportRandoToolsPreset } = require('../dist/randotools-export');
+const { exportRandoToolsPreset } = require('../dist/main/presets/randotools-export');
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'randotools-export-'));

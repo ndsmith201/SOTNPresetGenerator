@@ -1,38 +1,38 @@
-import type { UpdateState } from "../update-types";
-import { optionSubmission } from "../community-options";
-import { unifiedOption } from "../option-writes";
-import { UpdateDialog } from "./components/UpdateDialog";
+import type { UpdateState } from "../shared/update-types";
+import { optionSubmission } from "../shared/community-options";
+import { unifiedOption } from "../domain/option-writes";
+import { UpdateDialog } from "./shell/UpdateDialog";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   PRESET_AUTHOR_KEY,
   RANDOTOOLS_PATH_KEY,
   SOTNRANDO_PATH_KEY
-} from "./constants";
-import { CreateOptionDialog } from "./components/CreateOptionDialog";
-import { AuthorSettingsDialog } from "./components/AuthorSettingsDialog";
-import { DeleteOptionDialog } from "./components/DeleteOptionDialog";
-import { DeletePresetDialog } from "./components/DeletePresetDialog";
-import { CreatePresetDialog } from "./components/CreatePresetDialog";
-import { GeneratePresetDialog } from "./components/GeneratePresetDialog";
-import { PresetEditor } from "./components/PresetEditor";
-import { PresetLibrary } from "./components/PresetLibrary";
-import { useCommunityHighlight } from "./community-highlight";
-import { InstalledPresetDialog } from "./components/InstalledPresetDialog";
-import { Toast } from "./components/Toast";
-import { TopBar } from "./components/TopBar";
-import { WindowBar } from "./components/WindowBar";
+} from "./storage-keys";
+import { CreateOptionDialog } from "./options/CreateOptionDialog";
+import { AuthorSettingsDialog } from "./shell/AuthorSettingsDialog";
+import { DeleteOptionDialog } from "./options/DeleteOptionDialog";
+import { DeletePresetDialog } from "./library/DeletePresetDialog";
+import { CreatePresetDialog } from "./library/CreatePresetDialog";
+import { GeneratePresetDialog } from "./editor/GeneratePresetDialog";
+import { PresetEditor } from "./editor/PresetEditor";
+import { PresetLibrary } from "./library/PresetLibrary";
+import { useCommunityHighlight } from "./community/community-highlight";
+import { InstalledPresetDialog } from "./library/InstalledPresetDialog";
+import { Toast } from "./shell/Toast";
+import { TopBar } from "./shell/TopBar";
+import { WindowBar } from "./shell/WindowBar";
 import { buildPreviewPreset, calculatePresetMaxComplexity, createPresetFromTemplate, isDatabaseOption, isJsonObject, loadPresets, normalizeComplexity, persistPresets, presetIdFromName, presetNameError, toPresetOptions } from "./preset-utils";
-import type { CreateOptionInput, DatabaseOption, InstalledPreset, JsonObject, Preset, PresetOption } from "./types";
-import { selectTemplateOptions } from "./template-options";
-import { exportMatchesCurrent, type SuccessfulExport } from "./export-state";
-import { sortPresetOptions } from "./option-catalog";
-import type { CatalogItem, CommunityStatus } from "../community-types";
-import { communityRequest, subscribeCommunityStatus } from "./community-api";
-import { communityItemName } from "./components/CommunityPresets";
-import { LoginDialog } from "./components/LoginDialog";
-import { ShareDialog } from "./components/ShareDialog";
-import { Icon } from "./components/Icon";
-import { JsonPreview } from "./components/JsonPreview";
+import type { CreateOptionInput, DatabaseOption, InstalledPreset, JsonObject, Preset, PresetOption } from "../domain/types";
+import { selectTemplateOptions } from "../domain/template-options";
+import { exportMatchesCurrent, type SuccessfulExport } from "../shared/export-state";
+import { sortPresetOptions } from "../domain/option-catalog";
+import type { CatalogItem, CommunityStatus } from "../shared/community-types";
+import { communityRequest, subscribeCommunityStatus } from "./community/community-api";
+import { communityItemName } from "./community/CommunityPresets";
+import { LoginDialog } from "./community/LoginDialog";
+import { ShareDialog } from "./community/ShareDialog";
+import { Icon } from "./ui/Icon";
+import { JsonPreview } from "./ui/JsonPreview";
 
 async function fetchOptions(): Promise<PresetOption[]> {
   const response = await window.presetApp.listOptions();
