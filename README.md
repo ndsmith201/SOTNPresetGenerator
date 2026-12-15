@@ -265,9 +265,11 @@ The complexity slider's maximum is calculated from all location locks in the sel
 
 ## Run locally
 
-Requires Node.js 22.13 or newer.
+Use Node.js 24.15.0 or later in the 24.x series to match Windows CI. The supported development and build range is `^22.22.2 || ^24.15.0 || >=26.0.0`. Packaged apps still include their own runtime.
 
-Electron Forge 8 uses the [Electron ZIP extractor](https://github.com/electron/extract-zip) directly for path and symlink containment when unpacking Electron archives. The lockfile selects patched versions of Electron and its build tools. The npm overrides keep native rebuilds on `tar` 8, align the Squirrel installer with the packager’s ASAR reader, and update file matching and temporary directory cleanup. When changing these overrides, run `npm ci` and `npm test` and verify both Windows outputs. Windows build and release CI run `npm audit` and stop if it reports vulnerabilities.
+The Windows audit requires a patched `tar` release (8.0.2 or later). The `node-gyp` 12 downloader expects a writable stream from `tar.extract()`, but tar 8 takes an input stream and returns a promise. The rebuild override selects [node-gyp 13.2](https://github.com/nodejs/node-gyp/releases/tag/v13.2.0), which handles that API and requires the [Node.js range above](https://github.com/nodejs/node-gyp/releases/tag/v13.0.0).
+
+Electron Forge 8 uses the [Electron ZIP extractor](https://github.com/electron/extract-zip) directly for path and symlink containment when unpacking Electron archives. The lockfile selects patched versions of Electron and its build tools. The other npm overrides align the Squirrel installer with the packager’s ASAR reader and update file matching and temporary directory cleanup. When changing these overrides, run `npm ci` and `npm test` and verify both Windows outputs. Windows build and release CI run `npm audit` and stop if it reports vulnerabilities.
 
 ```bash
 npm install
