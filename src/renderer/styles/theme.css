@@ -1,0 +1,21 @@
+:root {
+  color-scheme: dark;
+  --bg: #090b0e;
+  --surface: #101318;
+  --surface-raised: #161a20;
+  --surface-hover: #1a1f27;
+  --border: #252b34;
+  --border-strong: #353d48;
+  --text: #f2f4f7;
+  --muted: #8d96a5;
+  --muted-bright: #b7bfca;
+  --accent: #efb34f;
+  --accent-bright: #ffcb6a;
+  --accent-soft: rgba(239, 179, 79, 0.12);
+  --green: #65d397;
+  --purple: #c49aff;
+  --blue: #79b8ff;
+  --radius: 14px;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

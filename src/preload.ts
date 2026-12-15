@@ -2,7 +2,6 @@ import { contextBridge, ipcRenderer } from "electron";
 import type { PresetAppApi } from "./shared/preset-api";
 import type { UpdateState } from "./shared/update-types";
 import type { SuccessfulExport } from "./shared/export-state";
-import type { CommunityResult } from "./shared/community-types";
 
 const api: PresetAppApi = {
   updates: {

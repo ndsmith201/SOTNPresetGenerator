@@ -7,8 +7,8 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 
 await build({
   absWorkingDir: projectRoot,
-  entryPoints: [path.join(projectRoot, "src", "renderer", "renderer.tsx")],
-  outfile: path.join(projectRoot, "dist", "renderer", "renderer.js"),
+  entryPoints: { renderer: "src/renderer/index.tsx", styles: "src/renderer/styles.css" },
+  outdir: path.join(projectRoot, "dist", "renderer"),
   bundle: true,
   format: "iife",
   platform: "browser",
@@ -19,7 +19,7 @@ await build({
   logLevel: "info"
 });
 
-await Promise.all(["index.html", "styles.css"].map((name) => copyFile(
-  path.join(projectRoot, "src", "renderer", name),
-  path.join(projectRoot, "dist", "renderer", name)
-)));
+await copyFile(
+  path.join(projectRoot, "src", "renderer", "index.html"),
+  path.join(projectRoot, "dist", "renderer", "index.html")
+);

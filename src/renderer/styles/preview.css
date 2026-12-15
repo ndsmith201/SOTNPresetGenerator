@@ -1,0 +1,187 @@
+.preview-heading {
+  flex: 0 0 auto;
+  align-items: flex-start;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: var(--muted-bright);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 140ms ease;
+}
+
+.icon-button:hover {
+  color: var(--accent-bright);
+  border-color: var(--border-strong);
+}
+
+.icon-button svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.code-window {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+  overflow: hidden;
+  background: #0d1014;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.code-toolbar {
+  min-width: 0;
+  height: 44px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  background: #13171c;
+  border-bottom: 1px solid var(--border);
+}
+
+.file-label {
+  min-width: 0;
+  gap: 8px;
+  color: var(--muted-bright);
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+}
+
+.file-label svg {
+  width: 15px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.valid-indicator {
+  gap: 7px;
+  color: var(--muted);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.code-preview {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  padding: 22px 24px;
+  color: #c7ced8;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+  scrollbar-color: #353b45 transparent;
+  scrollbar-width: thin;
+}
+
+.option-groups::-webkit-scrollbar,
+.code-preview::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.option-groups::-webkit-scrollbar-track,
+.code-preview::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.option-groups::-webkit-scrollbar-thumb,
+.code-preview::-webkit-scrollbar-thumb {
+  background: #343b46;
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+.option-groups::-webkit-scrollbar-thumb:hover,
+.code-preview::-webkit-scrollbar-thumb:hover {
+  background-color: #4b5563;
+}
+
+.json-key { color: var(--blue); }
+.json-string { color: #c5e478; }
+.json-boolean { color: var(--purple); }
+.json-number { color: #e99b82; }
+
+.preview-placeholder {
+  position: absolute;
+  inset: 44px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  pointer-events: none;
+}
+
+.preview-placeholder[hidden] {
+  display: none;
+}
+
+.placeholder-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(239, 179, 79, 0.18);
+  border-radius: 15px;
+}
+
+.placeholder-icon svg {
+  width: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.preview-placeholder strong {
+  margin-bottom: 5px;
+  color: var(--muted-bright);
+  font-size: 13px;
+}
+
+.preview-placeholder span {
+  color: #68717e;
+  font-size: 11px;
+}
+
+.preview-footer {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  margin-top: 14px;
+}

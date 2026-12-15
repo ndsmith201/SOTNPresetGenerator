@@ -1,5 +1,5 @@
 import type { CreateOptionInput } from "../domain/types";
-import type { UpdateApi, UpdateState } from "./update-types";
+import type { UpdateApi } from "./update-types";
 import type { SuccessfulExport } from "./export-state";
 import type { CommunityRequest, CommunityResult } from "./community-types";
 

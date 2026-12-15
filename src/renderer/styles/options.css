@@ -1,0 +1,296 @@
+.option-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  flex: 0 0 auto;
+  min-height: 54px;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-tabs {
+  display: flex;
+  align-self: stretch;
+  gap: 20px;
+}
+
+.filter-tab,
+.text-button {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.filter-tab {
+  position: relative;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.filter-tab.is-active {
+  color: var(--text);
+}
+
+.filter-tab.is-active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+}
+
+.text-button {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.text-button:hover {
+  color: var(--accent-bright);
+}
+
+.option-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.add-option-button {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.option-groups {
+  width: calc(100% + 20px);
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0 -10px;
+  padding: 18px 10px 24px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-color: #353b45 transparent;
+  scrollbar-width: thin;
+}
+
+.option-group + .option-group {
+  margin-top: 22px;
+}
+
+.group-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+  color: var(--muted-bright);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.group-heading svg {
+  width: 14px;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.option-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.option-card {
+  position: relative;
+  min-height: 70px;
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: 140ms ease;
+}
+
+.option-card-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+.option-edit-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.option-edit-button:hover,
+.option-edit-button:focus-visible {
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.06);
+  opacity: 1;
+}
+
+.option-edit-button svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.option-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.option-card.is-selected {
+  background: var(--accent-soft);
+  border-color: rgba(239, 179, 79, 0.58);
+}
+
+.option-card:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.option-tooltip {
+  position: fixed;
+  z-index: 100;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 12px 14px;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid rgba(239, 179, 79, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--accent-soft);
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.55;
+  scrollbar-width: thin;
+}
+
+.option-tooltip strong {
+  display: block;
+  color: var(--accent-bright);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.option-tooltip p {
+  margin: 5px 0 0;
+  color: var(--muted-bright);
+  white-space: pre-wrap;
+}
+
+.option-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  color: #161006;
+  background: #111419;
+  border: 1px solid #3c444f;
+  border-radius: 5px;
+  transition: 140ms ease;
+}
+
+.checkmark svg {
+  width: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: 140ms ease;
+}
+
+.option-card.is-selected .checkmark {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.option-card.is-selected .checkmark svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.option-copy {
+  min-width: 0;
+}
+
+.option-copy strong {
+  display: block;
+  margin-bottom: 4px;
+  overflow: hidden;
+  color: #e8ebef;
+  font-size: 12px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.option-copy span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.empty-state {
+  min-height: 160px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.empty-state:not([hidden]) {
+  display: flex;
+}
+
+.empty-state strong {
+  color: var(--muted-bright);
+}
