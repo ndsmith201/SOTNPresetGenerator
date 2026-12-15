@@ -1,10 +1,10 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const {
-  buildPreviewPreset, calculatePresetMaxComplexity, createPresetFromTemplate,
-  loadPresets, persistPresets
-} = require("../dist/renderer/preset-utils.js");
-const { RELIC_LOCATION_CHECKS } = require("../dist/renderer/relic-location-checks.js");
+const { buildPreviewPreset } = require("../dist/domain/preview");
+const { calculatePresetMaxComplexity } = require("../dist/domain/complexity");
+const { createPresetFromTemplate } = require("../dist/domain/preset-template");
+const { loadPresets, persistPresets } = require("../dist/renderer/library/draft-storage");
+const { RELIC_LOCATION_CHECKS } = require("../dist/domain/relic-location-checks.js");
 const template = require("../templates/preset-template.json");
 
 const customBat = {

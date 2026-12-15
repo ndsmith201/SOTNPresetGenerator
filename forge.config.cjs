@@ -12,17 +12,51 @@ const [owner, name] = (process.env.GITHUB_REPOSITORY || 'ndsmith201/SOTNPresetGe
 // Allow only runtime inputs. In particular, out/ contains local database
 // backups, and dist/ may contain development screenshots and test reports.
 const runtimeFiles = new Set([
-  '/dist/app-updater.js', '/dist/update-types.js',
-  '/dist/community-client.js', '/dist/community-auth.js', '/dist/community-service.js', '/dist/community-types.js', '/dist/community-options.js', '/dist/community-presets.js', '/dist/option-writes.js',
-  '/package.json', '/dist/main.js', '/dist/preload.js', '/dist/installed-presets.js', '/dist/options-database.js', '/dist/bundled-randomizer.js', '/dist/preset-generation.js', '/dist/randotools-export.js',
-  '/dist/renderer/index.html', '/dist/renderer/styles.css', '/dist/renderer/renderer.js',
-  '/dist/renderer/template-options.js', '/dist/renderer/starting-relics.js', '/dist/renderer/item-initialization.js', '/dist/renderer/write-anchors.js',
+  '/dist/domain/constants.js',
+  '/dist/domain/item-initialization.js',
+  '/dist/domain/json.js',
+  '/dist/domain/option-writes.js',
+  '/dist/domain/preset-names.js',
+  '/dist/domain/preset-submission.js',
+  '/dist/domain/starting-relics.js',
+  '/dist/domain/template-options.js',
+  '/dist/domain/write-anchors.js',
+  '/dist/main.js',
+  '/dist/main/community/community-auth.js',
+  '/dist/main/community/community-client.js',
+  '/dist/main/community/community-service.js',
+  '/dist/main/community/setup.js',
+  '/dist/main/options/option-ipc.js',
+  '/dist/main/options/option-store.js',
+  '/dist/main/options/options-database.js',
+  '/dist/main/presets/bundled-randomizer.js',
+  '/dist/main/presets/installed-presets.js',
+  '/dist/main/presets/preset-export.js',
+  '/dist/main/presets/preset-generation.js',
+  '/dist/main/presets/preset-ipc.js',
+  '/dist/main/presets/randomizer-repository.js',
+  '/dist/main/presets/randotools-export.js',
+  '/dist/main/shell-ipc.js',
+  '/dist/main/updates/app-updater.js',
+  '/dist/preload.js',
+  '/dist/renderer/index.html',
+  '/dist/renderer/renderer.js',
+  '/dist/renderer/styles.css',
+  '/dist/shared/community-options.js',
+  '/dist/shared/community-types.js',
+  '/dist/shared/update-types.js',
+  '/package.json',
   '/database/schema.sql', '/database/options-dump.sql', '/templates/preset-template.json',
   '/database/bundled-options-baseline.json',
   '/database/migrations/001-built-in-option-descriptions.sql',
   '/assets/icons/castle-moon.ico', '/assets/icons/castle-moon.png'
 ]);
-const runtimeDirectories = new Set(['', '/', '/dist', '/dist/renderer', '/database', '/database/migrations', '/templates', '/node_modules', '/assets', '/assets/icons']);
+const runtimeDirectories = new Set(['', '/', '/node_modules']);
+for (const file of runtimeFiles) {
+  for (let dir = path.posix.dirname(file); dir !== '/'; dir = path.posix.dirname(dir)) {
+    runtimeDirectories.add(dir);
+  }
+}
 
 /** @type {import('@electron-forge/shared-types').ForgeConfig} */
 module.exports = {

@@ -1,0 +1,111 @@
+@media (max-width: 1080px) {
+  .workspace {
+    --workspace-gutter: 24px;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .options-pane,
+  .preview-pane {
+    padding: 20px var(--workspace-gutter);
+  }
+
+  .option-list {
+    grid-template-columns: 1fr;
+  }
+
+  .option-toolbar {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 8px 0;
+  }
+
+  .option-toolbar-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    min-height: 24px;
+  }
+
+  .search-box kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  }
+
+  .preset-total {
+    display: none;
+  }
+
+  .brand-copy {
+    display: none;
+  }
+
+  .topbar-actions {
+    padding-right: 0;
+  }
+
+}
+
+@media (max-height: 700px) {
+  .app-shell {
+    grid-template-rows: 32px 64px minmax(0, 1fr);
+  }
+
+  .topbar {
+    padding-inline: 20px;
+  }
+
+  .options-pane,
+  .preview-pane,
+  .preset-library {
+    padding-block: 20px;
+  }
+
+  .code-window {
+    margin-top: 16px;
+  }
+
+  .option-toolbar {
+    min-height: 46px;
+  }
+
+  .preview-footer {
+    margin-top: 10px;
+  }
+}
+
+@media (max-height: 600px) {
+  .options-pane {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #353b45 transparent;
+    scrollbar-width: thin;
+  }
+
+  .options-pane .option-groups {
+    min-height: 190px;
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .pane-heading p,
+  .preview-heading p {
+    display: none;
+  }
+
+  .step-label {
+    margin-bottom: 5px;
+  }
+
+  h2 {
+    margin-bottom: 0;
+    font-size: 19px;
+  }
+
+  .selection-count {
+    height: 48px;
+  }
+}

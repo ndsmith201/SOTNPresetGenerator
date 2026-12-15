@@ -1,7 +1,10 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { detectStartingRelics } = require("../dist/renderer/starting-relics.js");
-const { buildPreviewPreset, calculatePresetMaxComplexity, createPresetFromTemplate, persistPresets, loadPresets } = require("../dist/renderer/preset-utils.js");
+const { detectStartingRelics } = require("../dist/domain/starting-relics.js");
+const { buildPreviewPreset } = require("../dist/domain/preview");
+const { calculatePresetMaxComplexity } = require("../dist/domain/complexity");
+const { createPresetFromTemplate } = require("../dist/domain/preset-template");
+const { persistPresets, loadPresets } = require("../dist/renderer/library/draft-storage");
 const template = require("../templates/preset-template.json");
 
 const word = (value, extra = {}) => ({ type: "word", value, ...extra });

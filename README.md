@@ -265,16 +265,18 @@ The complexity slider's maximum is calculated from all location locks in the sel
 
 ## Run locally
 
-Requires Node.js 22.13 or newer.
+Use Node.js 24.15.0 or later in the 24.x series to match Windows CI. The supported development and build range is `^22.22.2 || ^24.15.0 || >=26.0.0`. Packaged apps still include their own runtime.
 
-Electron Forge 8 uses the [Electron ZIP extractor](https://github.com/electron/extract-zip) directly for path and symlink containment when unpacking Electron archives. The lockfile pins patched dependencies and retains a `tar` 7.5.22 override for native build tooling. Windows build and release CI run `npm audit` and stop if it reports vulnerabilities.
+The Windows audit requires a patched `tar` release (8.0.2 or later). The `node-gyp` 12 downloader expects a writable stream from `tar.extract()`, but tar 8 takes an input stream and returns a promise. The rebuild override selects [node-gyp 13.2](https://github.com/nodejs/node-gyp/releases/tag/v13.2.0), which handles that API and requires the [Node.js range above](https://github.com/nodejs/node-gyp/releases/tag/v13.0.0).
+
+Electron Forge 8 uses the [Electron ZIP extractor](https://github.com/electron/extract-zip) directly for path and symlink containment when unpacking Electron archives. The lockfile selects patched versions of Electron and its build tools. The other npm overrides align the Squirrel installer with the packager’s ASAR reader and update file matching and temporary directory cleanup. When changing these overrides, run `npm ci` and `npm test` and verify both Windows outputs. Windows build and release CI run `npm audit` and stop if it reports vulnerabilities.
 
 ```bash
 npm install
 npm start
 ```
 
-The Electron main process owns SQLite and filesystem access. The React renderer is split into focused components under `src/renderer/components`, and esbuild produces the browser bundle used by the app.
+The Electron main process owns SQLite and filesystem access. The React renderer is split into focused components grouped by feature under `src/renderer`, and esbuild produces the browser bundle used by the app.
 
 | Command | Purpose |
 | --- | --- |
@@ -308,7 +310,7 @@ On first launch after installation or an update, the app compares the bundled sn
 
 The `bundled_options` table maps snapshot IDs to stable local option IDs so saved preset selections continue to refer to the same options. If a new bundled ID is already used by a custom option, the bundled entry receives a separate local ID. Mappings for retired entries are retained for future restoration. When upgrading from a version without tracking, registered read-only entries and exact copies of the current snapshot are adopted as bundled. The immutable `database/bundled-options-baseline.json` also identifies previously shipped editable entries by ID and creation timestamp, allowing their replacement or retirement without confusing custom entries that reuse those IDs. Keep this baseline unchanged when exporting new snapshots. Unrecognized editable entries are preserved as local options. Very old catalogs without registration flags adopt matching ID/name pairs. The replacement, mapping updates, fingerprint, and pending SQL data migrations run in one transaction, so failures roll back and retry on the next launch.
 
-`001-built-in-option-descriptions.sql` supplies the 16 legacy reviewed descriptions once, recording completion in `options_migrations`. Keep previously released migrations unchanged. Ship bundled catalog changes by explicitly exporting and committing a fresh snapshot. For other data migrations, add a new migration to the list in `src/options-database.ts` and the runtime file allowlist in `forge.config.cjs`. Snapshot export includes only the options table, excluding local bundle tracking and migration history.
+`001-built-in-option-descriptions.sql` supplies the 16 legacy reviewed descriptions once, recording completion in `options_migrations`. Keep previously released migrations unchanged. Ship bundled catalog changes by explicitly exporting and committing a fresh snapshot. For other data migrations, add a new migration to the list in `src/main/options/options-database.ts` and the runtime file allowlist in `forge.config.cjs`. Snapshot export includes only the options table, excluding local bundle tracking and migration history.
 
 The **Release Windows** GitHub Actions workflow publishes to this repository's **GitHub Releases** when a `v*` tag is pushed. The tag must match `package.json` exactly and point to the checked-out commit. After committing the application and workflow changes, a typical release is:
 
@@ -328,7 +330,7 @@ Installers are currently unsigned; Windows may show an unknown-publisher warning
 
 ## Relic location reference
 
-The [check lists by extension](docs/relic-location-extensions.md) are available as `RELIC_LOCATION_CHECKS` in `src/renderer/relic-location-checks.ts`. Preview and export include only the selected extension's checks from the template, preserving their order and fields before applying starting-relic adjustments. Switching extensions rebuilds from the original template. Raw JSON lock overrides are also filtered to the selected extension. Complexity uses the same extension membership, including allowed checks after Trio. It recalculates on extension or starting-relic changes.
+The [check lists by extension](docs/relic-location-extensions.md) are available as `RELIC_LOCATION_CHECKS` in `src/domain/relic-location-checks.ts`. Preview and export include only the selected extension's checks from the template, preserving their order and fields before applying starting-relic adjustments. Switching extensions rebuilds from the original template. Raw JSON lock overrides are also filtered to the selected extension. Complexity uses the same extension membership, including allowed checks after Trio. It recalculates on extension or starting-relic changes.
 
 For template copies with `metadata.castleType: "Modded"` (case-insensitive), matching source `lockLocation` entries override the selected extension's bundled defaults in full. Other selected locations use bundled rules, and source locations outside the extension are omitted from the output. The original source remains intact, so switching extensions restores any applicable custom entries. Custom source rules only remove requirements for relics the player actually starts with; normal-castle flight shortcuts still apply to bundled fallback rules. Complexity uses these same rules.
 

@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { EventEmitter } = require('node:events');
-const { AppUpdater, selectUpdate, isNewerStableVersion } = require('../dist/app-updater');
+const { AppUpdater, selectUpdate, isNewerStableVersion } = require('../dist/main/updates/app-updater');
 const release = (version = '0.2.0', extra = {}) => ({ tag_name: `v${version}`, draft: false, prerelease: false, assets: ['RELEASES', `SOTNPresetGenerator-${version}-full.nupkg`, `SOTNPresetGenerator-${version}-win32-x64-Setup.exe`].map(name => ({ name })), ...extra });
 class FakeUpdater extends EventEmitter {
   checks = 0; restarts = 0; feed = '';
@@ -78,7 +78,7 @@ test('development, current releases, and portable installs never try native inst
 });
 test('release runtime modules are packaged without including updater tests', () => {
   const { packagerConfig } = require('../forge.config.cjs');
-  assert.equal(packagerConfig.ignore('/dist/app-updater.js'), false);
-  assert.equal(packagerConfig.ignore('/dist/update-types.js'), false);
+  assert.equal(packagerConfig.ignore('/dist/main/updates/app-updater.js'), false);
+  assert.equal(packagerConfig.ignore('/dist/shared/update-types.js'), false);
   assert.equal(packagerConfig.ignore('/tests/app-updater.test.cjs'), true);
 });

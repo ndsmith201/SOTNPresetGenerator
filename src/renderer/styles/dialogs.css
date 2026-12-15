@@ -1,0 +1,156 @@
+.toast {
+  position: fixed;
+  right: 28px;
+  bottom: 26px;
+  padding: 10px 14px;
+  color: #161006;
+  background: var(--accent-bright);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: 170ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.preset-dialog {
+  width: min(430px, calc(100vw - 36px));
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.preset-dialog::backdrop {
+  background: rgba(3, 5, 7, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.preset-dialog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 29px;
+  background: #14181e;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.dialog-close svg,
+.dialog-icon svg,
+.dialog-actions svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dialog-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 19px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(239, 179, 79, 0.22);
+  border-radius: 11px;
+}
+
+.preset-dialog-card h2 {
+  margin-bottom: 7px;
+}
+
+.preset-dialog-card > p {
+  margin-bottom: 23px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.preset-dialog-card label {
+  margin-bottom: 7px;
+  color: var(--muted-bright);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.preset-dialog-card input,
+.preset-dialog-card select {
+  height: 43px;
+  padding: 0 12px;
+  color: var(--text);
+  background: #0f1216;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: 0;
+  font: inherit;
+  font-size: 12px;
+}
+
+.preset-dialog-card select {
+  color-scheme: dark;
+}
+
+.preset-dialog-card textarea {
+  min-height: 88px;
+  padding: 10px 12px;
+  resize: vertical;
+  color: var(--text);
+  background: #0f1216;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: 0;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.preset-dialog-card input:focus,
+.preset-dialog-card select:focus,
+.preset-dialog-card textarea:focus {
+  border-color: rgba(239, 179, 79, 0.68);
+  box-shadow: 0 0 0 3px rgba(239, 179, 79, 0.08);
+}
+
+.preset-dialog-card input.is-invalid {
+  border-color: #dc6f6f;
+}
+
+.field-error {
+  min-height: 18px;
+  padding-top: 5px;
+  color: #eb8e8e;
+  font-size: 9px;
+}

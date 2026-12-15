@@ -1,7 +1,9 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { buildPreviewPreset, createPresetFromTemplate, toPresetOptions } = require("../dist/renderer/preset-utils.js");
-const { detectStartingRelics } = require("../dist/renderer/starting-relics.js");
+const { buildPreviewPreset } = require("../dist/domain/preview");
+const { createPresetFromTemplate } = require("../dist/domain/preset-template");
+const { toPresetOptions } = require("../dist/domain/option-catalog");
+const { detectStartingRelics } = require("../dist/domain/starting-relics.js");
 const template = require("../templates/preset-template.json");
 
 const [bat, teleporters, shortcuts] = toPresetOptions([

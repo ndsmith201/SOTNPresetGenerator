@@ -1,0 +1,94 @@
+export type OptionCategory = "world" | "gameplay" | "items" | "relics" | "challenge";
+export type WriteType = "char" | "short" | "word" | "long" | "string";
+export type MetaExtension = "Guarded" | "GuardedPlus" | "Equipment" | "Scenic" | "Extended" | "Classic";
+export type OptionFilter = "all" | "selected";
+export type JsonObject = Record<string, unknown>;
+export type WriteEntry = Record<string, unknown>;
+
+export interface BuiltInSettings {
+  tournamentMode: boolean;
+  zeroDollarRelicMode: boolean;
+  openClockStatueMode: boolean;
+  colorrandoMode: boolean;
+  stats: boolean;
+  turkeyMode: boolean;
+  music: boolean;
+  fastwarpMode: boolean;
+  magicmaxMode: boolean;
+  surpriseMode: boolean;
+  antiFreezeMode: boolean;
+  noprologueMode: boolean;
+  enemyStatRandoMode: boolean;
+  shopPriceRandoMode: boolean;
+  startRoomRandoMode: boolean;
+  startRoomRando2ndMode: boolean;
+  rlbcMode: boolean;
+}
+
+export interface Preset {
+  id: string;
+  name: string;
+  description?: string;
+  optionIds: string[];
+  complexity: number;
+  metaExtension: MetaExtension;
+  builtInSettings: BuiltInSettings;
+  createdAt: string;
+  updatedAt: string;
+  baseTemplate?: JsonObject;
+  templateOptionMatches?: TemplateOptionMatch[];
+}
+
+export interface TemplateOptionMatch {
+  optionId: string;
+  writeIndices: number[];
+  jsonKeys: string[];
+}
+
+export interface InstalledPreset {
+  fileName: string;
+  name: string;
+  json: JsonObject;
+}
+
+export interface DatabaseOption {
+  id: number;
+  readOnly: boolean;
+  comment: string;
+  description: string;
+  category: OptionCategory;
+  value?: string;
+  gameInit: boolean;
+  itemInit?: boolean;
+  mainBlock?: boolean;
+  statEdit: boolean;
+  rawJson: boolean;
+  writes: WriteEntry[];
+}
+
+export interface PresetOption {
+  id: string;
+  label: string;
+  description: string;
+  category: OptionCategory;
+  injectedWrites: WriteEntry[];
+  gameInitWrites: WriteEntry[];
+  itemInitWrites?: WriteEntry[];
+  mainBlockWrites?: WriteEntry[];
+  appendedWrites: WriteEntry[];
+  previewJson: JsonObject | null;
+  source: DatabaseOption;
+}
+
+export interface CreateOptionInput {
+  comment: string;
+  description?: string;
+  category: OptionCategory;
+  value?: string;
+  gameInit?: boolean;
+  itemInit?: boolean;
+  mainBlock?: boolean;
+  statEdit?: boolean;
+  rawJson?: boolean;
+  writes: WriteEntry[];
+}

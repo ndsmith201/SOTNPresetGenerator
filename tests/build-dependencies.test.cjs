@@ -5,7 +5,7 @@ const path = require('node:path');
 const os = require('node:os');
 const { crc32 } = require('node:zlib');
 const { createRequire } = require('node:module');
-const { pipeline } = require('node:stream/promises');
+const { finished, pipeline } = require('node:stream/promises');
 
 // Exercise Forge 8's packager extraction wrapper and native rebuild dependencies.
 // The supported Node versions can load the packager's ESM exports from CommonJS.
@@ -88,6 +88,33 @@ test('native rebuild tar dependency supports file and streaming extraction', asy
   await tar.x({ file: archive, cwd: output });
   assert.equal(fs.readFileSync(path.join(output, 'header.h'), 'utf8'), 'Header fixture');
   fs.unlinkSync(path.join(output, 'header.h'));
-  await pipeline(fs.createReadStream(archive), tar.extract({ cwd: output }));
+  // Mirror node-gyp 13.2. The extractor may stop at the end of the archive
+  // before the download ends, but the checksum must cover the entire stream.
+  await pipeline(fs.createReadStream(archive), async source => {
+    await tar.extract({ input: source.iterator({ destroyOnReturn: false }), cwd: output });
+    await finished(source.resume());
+  });
   assert.equal(fs.readFileSync(path.join(output, 'header.h'), 'utf8'), 'Header fixture');
+});
+
+test('Squirrel can read packaged metadata and remove its tracked staging directory', async t => {
+  // Resolve through the actual consumers so a nested copy is exercised too.
+  const makerRequire = createRequire(require.resolve('@electron-forge/maker-squirrel'));
+  const installerRequire = createRequire(makerRequire.resolve('electron-winstaller'));
+  const packagerRequire = createRequire(packagerPath);
+  const temp = installerRequire('temp');
+  const source = workspace(t);
+  const manifest = { name: 'test-preset-generator', version: '1.0.0' };
+  fs.writeFileSync(path.join(source, 'package.json'), JSON.stringify(manifest));
+
+  // electron-winstaller tracks directories and uses synchronous cleanup on exit.
+  temp.track();
+  const staging = await temp.mkdir('sotn-squirrel-');
+  t.after(() => fs.rmSync(staging, { recursive: true, force: true }));
+  const archive = path.join(staging, 'app.asar');
+  await packagerRequire('@electron/asar').createPackage(source, archive);
+  const metadata = installerRequire('@electron/asar').extractFile(archive, 'package.json');
+  assert.deepEqual(JSON.parse(metadata.toString()), manifest);
+  temp.cleanupSync();
+  assert.equal(fs.existsSync(staging), false);
 });

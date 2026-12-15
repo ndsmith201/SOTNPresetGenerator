@@ -2,9 +2,9 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { DatabaseSync } = require('node:sqlite');
 const path = require('node:path');
-const { CommunityClient, CommunityHttpError, DEFAULT_COMMUNITY_CONFIG } = require('../dist/community-client');
-const { CommunityService } = require('../dist/community-service');
-const { BuiltPresetStore } = require('../dist/preset-generation');
+const { CommunityClient, CommunityHttpError, DEFAULT_COMMUNITY_CONFIG } = require('../dist/main/community/community-client');
+const { CommunityService } = require('../dist/main/community/community-service');
+const { BuiltPresetStore } = require('../dist/main/presets/preset-generation');
 
 const id = '0123456789abcdef0123456789abcdef';
 const route = `/v1/featured-mods/${id}/download`;

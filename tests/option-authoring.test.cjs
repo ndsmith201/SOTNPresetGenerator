@@ -3,10 +3,10 @@ const { test } = require('node:test');
 const { DatabaseSync } = require('node:sqlite');
 const fs = require('node:fs');
 const path = require('node:path');
-const { optionDraft, draftInput, normalizeWrites, parseWriteSource, parseWriteImport } = require('../dist/renderer/option-authoring');
-const { toPresetOptions } = require('../dist/renderer/preset-utils');
-const { initializeOptionsCatalog } = require('../dist/options-database');
-const { optionSubmission } = require('../dist/community-options');
+const { optionDraft, draftInput, normalizeWrites, parseWriteSource, parseWriteImport } = require('../dist/renderer/options/option-authoring');
+const { toPresetOptions } = require('../dist/domain/option-catalog');
+const { initializeOptionsCatalog } = require('../dist/main/options/options-database');
+const { optionSubmission } = require('../dist/shared/community-options');
 
 const base = { id: 1, readOnly: true, comment: 'Source', description: 'Original', category: 'gameplay', type: 'word', value: '0x34020063', address: null, gameInit: false, statEdit: true, rawJson: false, additionalWrites: [{ type: 'short', value: 0, address: '0x1234', comment: 'Independent note', custom: { keep: true } }] };
 const stored = input => ({ id: 2, readOnly: false, address: null, gameInit: false, statEdit: false, rawJson: false, additionalWrites: [], ...input });

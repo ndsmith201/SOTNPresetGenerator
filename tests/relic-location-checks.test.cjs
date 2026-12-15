@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { RELIC_LOCATION_CHECKS: checks } = require("../dist/renderer/relic-location-checks.js");
-const { META_EXTENSIONS } = require("../dist/renderer/constants.js");
+const { RELIC_LOCATION_CHECKS: checks } = require("../dist/domain/relic-location-checks.js");
+const { META_EXTENSIONS } = require("../dist/domain/constants.js");
 const template = require("../templates/preset-template.json");
 const extensionLocations = require("./fixtures/extension-location-names.json");
 

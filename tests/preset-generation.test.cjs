@@ -6,12 +6,14 @@ const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
-const { BuiltPresetStore, generatePatch, normalizeSeedName } = require('../dist/preset-generation');
-const { presetSubmission } = require('../dist/community-presets');
-const { exportMatchesCurrent } = require('../dist/renderer/export-state');
-const { TopBar } = require('../dist/renderer/components/TopBar');
-const { sortPresetOptions } = require('../dist/renderer/option-catalog');
-const { buildPreviewPreset, createPresetFromTemplate, loadPresets, persistPresets, toPresetOptions } = require('../dist/renderer/preset-utils');
+const { BuiltPresetStore, generatePatch, normalizeSeedName } = require('../dist/main/presets/preset-generation');
+const { presetSubmission } = require('../dist/domain/preset-submission');
+const { exportMatchesCurrent } = require('../dist/shared/export-state');
+const { TopBar } = require('../dist/renderer/shell/TopBar');
+const { sortPresetOptions, toPresetOptions } = require('../dist/domain/option-catalog');
+const { buildPreviewPreset } = require('../dist/domain/preview');
+const { createPresetFromTemplate } = require('../dist/domain/preset-template');
+const { loadPresets, persistPresets } = require('../dist/renderer/library/draft-storage');
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'sotn-generation-'));

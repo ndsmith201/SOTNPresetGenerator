@@ -10,7 +10,7 @@
   "description": "A desktop UI for assembling Symphony of the Night presets.",
   "main": "dist/main.js",
   "engines": {
-    "node": ">=22.13.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -30,7 +30,16 @@
     "forge": "./forge.config.cjs"
   },
   "overrides": {
-    "tar": "7.5.22"
+    "electron-winstaller": {
+      "@electron/asar": "^4.3.1"
+    },
+    "temp": {
+      "rimraf": "^6.1.4"
+    },
+    "glob": "^15.0.0",
+    "@electron/rebuild": {
+      "node-gyp": "^13.2.0"
+    }
   },
   "dependencies": {
     "electron-squirrel-startup": "1.0.1",

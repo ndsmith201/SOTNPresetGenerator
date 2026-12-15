@@ -1,9 +1,11 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { calculateMaxComplexity, buildPreviewPreset, normalizeComplexity } = require("../dist/renderer/preset-utils.js");
-const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/renderer/constants.js");
+const { calculateMaxComplexity } = require("../dist/domain/complexity");
+const { buildPreviewPreset } = require("../dist/domain/preview");
+const { normalizeComplexity } = require("../dist/domain/preset-template");
+const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/domain/constants.js");
 const template = require("../templates/preset-template.json");
-const { RELIC_LOCATION_CHECKS } = require("../dist/renderer/relic-location-checks.js");
+const { RELIC_LOCATION_CHECKS } = require("../dist/domain/relic-location-checks.js");
 const option = (name, category = "relics") => ({ id: name, label: `Enable ${name}`, category,
   injectedWrites: [], gameInitWrites: [], appendedWrites: [], previewJson: null });
 const selected = (...names) => names.map((name) => option(name));
