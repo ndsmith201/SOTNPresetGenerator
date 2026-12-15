@@ -4,7 +4,7 @@ const { DatabaseSync } = require('node:sqlite');
 const fs = require('node:fs');
 const path = require('node:path');
 const { optionDraft, draftInput, normalizeWrites, parseWriteSource, parseWriteImport } = require('../dist/renderer/options/option-authoring');
-const { toPresetOptions } = require('../dist/renderer/preset-utils');
+const { toPresetOptions } = require('../dist/domain/option-catalog');
 const { initializeOptionsCatalog } = require('../dist/main/options/options-database');
 const { optionSubmission } = require('../dist/shared/community-options');
 

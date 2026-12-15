@@ -10,8 +10,10 @@ const { BuiltPresetStore, generatePatch, normalizeSeedName } = require('../dist/
 const { presetSubmission } = require('../dist/domain/preset-submission');
 const { exportMatchesCurrent } = require('../dist/shared/export-state');
 const { TopBar } = require('../dist/renderer/shell/TopBar');
-const { sortPresetOptions } = require('../dist/domain/option-catalog');
-const { buildPreviewPreset, createPresetFromTemplate, loadPresets, persistPresets, toPresetOptions } = require('../dist/renderer/preset-utils');
+const { sortPresetOptions, toPresetOptions } = require('../dist/domain/option-catalog');
+const { buildPreviewPreset } = require('../dist/domain/preview');
+const { createPresetFromTemplate } = require('../dist/domain/preset-template');
+const { loadPresets, persistPresets } = require('../dist/renderer/library/draft-storage');
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'sotn-generation-'));

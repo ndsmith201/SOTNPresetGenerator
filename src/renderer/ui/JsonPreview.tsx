@@ -1,5 +1,5 @@
 import type { JsonObject } from "../../domain/types";
-import { syntaxHighlight } from "../preset-utils";
+import { syntaxHighlight } from "./format";
 import { Icon } from "./Icon";
 
 export function JsonPreview({ preview, onCopy, community }: { community?: boolean; preview: JsonObject | null; onCopy: () => void }) {

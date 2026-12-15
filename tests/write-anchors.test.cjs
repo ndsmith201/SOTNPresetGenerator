@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { buildPreviewPreset, createPresetFromTemplate } = require("../dist/renderer/preset-utils.js");
+const { buildPreviewPreset } = require("../dist/domain/preview");
+const { createPresetFromTemplate } = require("../dist/domain/preset-template");
 const { itemInitializationRange, ensureItemInitialization } = require("../dist/domain/item-initialization.js");
 const { mainBlockStart } = require("../dist/domain/template-options.js");
 

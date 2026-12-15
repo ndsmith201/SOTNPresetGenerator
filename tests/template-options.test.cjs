@@ -1,6 +1,10 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { buildPreviewPreset, calculatePresetMaxComplexity, createPresetFromTemplate, toPresetOptions, loadPresets, persistPresets } = require("../dist/renderer/preset-utils.js");
+const { buildPreviewPreset } = require("../dist/domain/preview");
+const { calculatePresetMaxComplexity } = require("../dist/domain/complexity");
+const { createPresetFromTemplate } = require("../dist/domain/preset-template");
+const { toPresetOptions } = require("../dist/domain/option-catalog");
+const { loadPresets, persistPresets } = require("../dist/renderer/library/draft-storage");
 const { matchTemplateOptions, selectTemplateOptions } = require("../dist/domain/template-options.js");
 const { detectStartingRelics } = require("../dist/domain/starting-relics.js");
 const template = require("../templates/preset-template.json");

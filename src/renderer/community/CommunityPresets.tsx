@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CatalogItem, CatalogKind, CatalogPage } from "../../shared/community-types";
 import { communityRequest } from "./community-api";
-import { formatUpdatedDate } from "../preset-utils";
+import { formatUpdatedDate } from "../ui/format";
 import { Icon } from "../ui/Icon";
 
 export function communityItemName(item: CatalogItem): string {

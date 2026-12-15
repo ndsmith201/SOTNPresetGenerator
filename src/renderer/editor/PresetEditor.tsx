@@ -2,7 +2,7 @@ import type { JsonObject, Preset, PresetOption } from "../../domain/types";
 import { JsonPreview } from "../ui/JsonPreview";
 import { OptionsPane } from "../options/OptionsPane";
 import { TemplateDevelopmentBanner } from "./TemplateDevelopmentBanner";
-import { hasPresetEdits, normalizeComplexity } from "../preset-utils";
+import { hasPresetEdits, normalizeComplexity } from "../../domain/preset-template";
 
 interface PresetEditorProps {
   preset: Preset;

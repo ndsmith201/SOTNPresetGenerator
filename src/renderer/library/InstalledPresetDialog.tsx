@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { InstalledPreset } from "../../domain/types";
-import { syntaxHighlight } from "../preset-utils";
+import { syntaxHighlight } from "../ui/format";
 import { Icon } from "../ui/Icon";
 
 export function InstalledPresetDialog({ preset, onClose, onCreate, onCopy }: {

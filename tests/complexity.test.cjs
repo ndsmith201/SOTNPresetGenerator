@@ -1,6 +1,8 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { calculateMaxComplexity, buildPreviewPreset, normalizeComplexity } = require("../dist/renderer/preset-utils.js");
+const { calculateMaxComplexity } = require("../dist/domain/complexity");
+const { buildPreviewPreset } = require("../dist/domain/preview");
+const { normalizeComplexity } = require("../dist/domain/preset-template");
 const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/domain/constants.js");
 const template = require("../templates/preset-template.json");
 const { RELIC_LOCATION_CHECKS } = require("../dist/domain/relic-location-checks.js");

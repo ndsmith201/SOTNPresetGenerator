@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { presetNameError } = require("../dist/renderer/preset-utils.js");
+const { presetNameError } = require("../dist/domain/preset-names");
 
 test("preset names must contain more than whitespace", () => {
   for (const name of ["", " ", "\t\n "]) {

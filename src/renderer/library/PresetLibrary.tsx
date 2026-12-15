@@ -3,7 +3,7 @@ import { CommunityPresets } from "../community/CommunityPresets";
 import { CommunityHighlightBanner } from "../community/CommunityHighlightBanner";
 import type { CommunityHighlightState } from "../community/community-highlight";
 import type { InstalledPreset, Preset } from "../../domain/types";
-import { formatUpdatedDate } from "../preset-utils";
+import { formatUpdatedDate } from "../ui/format";
 import { Icon } from "../ui/Icon";
 
 interface PresetLibraryProps {

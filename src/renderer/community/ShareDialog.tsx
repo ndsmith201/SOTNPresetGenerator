@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { JsonObject } from "../../domain/types";
-import { isJsonObject } from "../preset-utils";
+import { isJsonObject } from "../../domain/json";
 import { presetSubmission } from "../../domain/preset-submission";
 
 export function ShareDialog({ name, kind, json, needsBuild, getPresetPreview, onClose, onShare }: {

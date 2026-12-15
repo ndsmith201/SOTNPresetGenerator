@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { buildPreviewPreset } = require("../dist/renderer/preset-utils.js");
+const { buildPreviewPreset } = require("../dist/domain/preview");
 const { DEFAULT_BUILT_IN_SETTINGS } = require("../dist/domain/constants.js");
 const { RELIC_LOCATION_CHECKS } = require("../dist/domain/relic-location-checks.js");
 const template = require("../templates/preset-template.json");
