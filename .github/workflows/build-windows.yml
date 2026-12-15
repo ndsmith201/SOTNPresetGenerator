@@ -61,7 +61,7 @@ jobs:
           JS
           npm update electron cross-spawn undici ws node-gyp @electron/asar glob minimatch tar rimraf --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Upload candidate package metadata for review
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: candidate-lockfile
           path: |
@@ -69,5 +69,34 @@ jobs:
             package-lock.json
           if-no-files-found: error
           retention-days: 1
+      - name: Read back candidate metadata
+        uses: actions/download-artifact@v7
+        with:
+          name: candidate-lockfile
+          path: candidate
+      - name: Compare artifact to the committed packages
+        shell: bash
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const { createHash } = require('node:crypto');
+          const { execFileSync } = require('node:child_process');
+          for (const file of ['package.json', 'package-lock.json']) {
+            const data = fs.readFileSync('candidate/' + file);
+            if (!data.equals(fs.readFileSync(file))) throw new Error('Artifact mismatch');
+            const json = JSON.parse(data);
+            console.log('CANDIDATE_HASH', file, createHash('sha256').update(data).digest('hex'));
+            if (file === 'package.json') {
+              console.log('CANDIDATE_MANIFEST',JSON.stringify(json));
+              continue;
+            }
+            const original = JSON.parse(execFileSync('git',['show','HEAD:'+file])).packages;
+            for (const key of new Set([...Object.keys(original), ...Object.keys(json.packages)])) {
+              if (JSON.stringify(original[key]) !== JSON.stringify(json.packages[key])) {
+                console.log('CANDIDATE_CHANGE',JSON.stringify([key,json.packages[key]]));
+              }
+            }
+          }
+          JS
       - name: Verify candidate dependency audit
         run: npm audit
