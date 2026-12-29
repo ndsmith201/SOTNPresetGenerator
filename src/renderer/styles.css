@@ -53,7 +53,8 @@
 .share-dialog summary { color: var(--muted-bright); font-size: 12px; cursor: pointer; margin-bottom: 20px; }
 .preset-options-fieldset { display: contents; border: 0; padding: 0; margin: 0; min-width: 0; }
 .preset-options-fieldset:disabled .option-edit-button { display: none; }
-.preset-options-fieldset:disabled input, .preset-options-fieldset:disabled select { opacity: 1; }
+/* Preserve the native range/select controls without revealing hidden toggle inputs. */
+.preset-options-fieldset:disabled input[type="range"], .preset-options-fieldset:disabled select { opacity: 1; }
 .preset-options-fieldset:disabled .option-card-label { cursor: default; }
 .preset-community-score { position: absolute; top: 19px; right: 15px; height: 34px; display: flex; align-items: center; gap: 6px; color: #eb8eaa; font-size: 12px; pointer-events: none; }
 .preset-community-score svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
