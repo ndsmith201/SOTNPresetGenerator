@@ -84,11 +84,30 @@ async function main() {
     await waitFor(`Boolean(document.querySelector('[aria-label="Upvote, 12 upvotes"]'))`);
     assert.equal(await evaluate(`document.querySelector('.code-preview').textContent.includes('Castle challenge')`), true);
     assert.equal(await evaluate(`[...document.querySelectorAll('button')].some(button => button.textContent.trim() === 'Use as template')`), true);
+    // Community presets disable the fieldset, but the underlying native
+    // checkboxes must stay hidden behind their custom switches.
+    await click('.built-in-settings summary');
+    const modeStates = () => evaluate(`[...document.querySelectorAll('.built-in-toggle input')].map(input => ({
+      checked: input.checked,
+      disabled: input.matches(':disabled'),
+      opacity: getComputedStyle(input).opacity
+    }))`);
+    const readOnlyModes = await modeStates();
+    assert.ok(readOnlyModes.some(mode => mode.checked) && readOnlyModes.some(mode => !mode.checked));
+    assert.ok(readOnlyModes.every(mode => mode.disabled), 'Community modes must be read-only');
+    assert.ok(readOnlyModes.every(mode => mode.opacity === '0'), 'Native checkboxes must remain hidden in community view');
+    for (const selector of ['.preset-options-fieldset input[type="range"]', '.preset-options-fieldset select']) {
+      assert.equal(await evaluate(`getComputedStyle(document.querySelector(${JSON.stringify(selector)})).opacity`), '1');
+      assert.equal(await evaluate(`document.querySelector(${JSON.stringify(selector)}).matches(':disabled')`), true);
+    }
+    await click('.built-in-toggle');
+    assert.deepEqual(await modeStates(), readOnlyModes, 'Clicking a read-only mode must not change the preset');
     await screenshot('community-preset.png');
     win.setSize(850, 700);
     await screenshot('community-preset-small.png');
     assert.equal(await evaluate(`document.documentElement.scrollWidth <= window.innerWidth`), true);
     win.setSize(1360, 900);
+    await click('.built-in-settings summary');
     await button('Add to my presets');
     await waitFor(`Boolean(document.querySelector('.preset-library [aria-label="Edit Castle challenge"]'))`);
     assert.equal(await evaluate(`Boolean(document.querySelector('.workspace'))`), false);
